@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (download instructions in README)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.pkl
+data/processed/*.parquet
+
+# Models
+models/*.pkl
+models/*.joblib
+models/*.json
+
+# Outputs
+reports/figures/
+*.png
+*.jpg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+config/secrets.yaml

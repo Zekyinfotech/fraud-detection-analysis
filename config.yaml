@@ -1,0 +1,68 @@
+data:
+  raw_path: "data/raw/"
+  processed_path: "data/processed/"
+  target_column: "isFraud"
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+
+preprocessing:
+  missing_threshold: 0.5        # Drop columns with >50% missing
+  low_variance_threshold: 0.01
+  categorical_max_cardinality: 50
+
+feature_engineering:
+  velocity_windows: [1, 7, 30]  # days
+  amount_bins: 10
+
+imbalance:
+  strategy: "combined"          # Options: smote, adasyn, class_weight, combined
+  sampling_ratio: 0.1
+
+models:
+  logistic_regression:
+    C: 0.1
+    max_iter: 1000
+    class_weight: "balanced"
+    solver: "lbfgs"
+
+  xgboost:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    scale_pos_weight: 577        # ~ratio of negative to positive class
+    eval_metric: "aucpr"
+    early_stopping_rounds: 50
+
+  lightgbm:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    num_leaves: 63
+    subsample: 0.8
+    colsample_bytree: 0.8
+    is_unbalance: true
+    metric: "average_precision"
+    early_stopping_round: 50
+
+  isolation_forest:
+    n_estimators: 200
+    contamination: 0.0017        # Expected fraud rate
+    random_state: 42
+
+evaluation:
+  primary_metric: "average_precision"   # PR-AUC
+  threshold_metric: "f2"               # Favour recall over precision
+  cost_matrix:
+    false_negative_cost: 500           # USD — missing fraud
+    false_positive_cost: 10            # USD — blocking legit transaction
+
+explainability:
+  shap_sample_size: 1000
+  top_features: 20
+
+reports:
+  figures_path: "reports/figures/"
+  output_path: "reports/"
